@@ -1,0 +1,262 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nocturne Stringer</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #09090c;
+  color: #c5c5cf;
+  font-family: Consolas, monospace;
+}
+
+header {
+  text-align: center;
+  padding: 60px 20px 25px;
+}
+
+h1 {
+  color: #e0e0e8;
+  letter-spacing: 4px;
+  font-size: 26px;
+}
+
+.subtitle {
+  color: #656572;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+main {
+  width: 90%;
+  max-width: 600px;
+  margin: 30px auto;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  background: #111116;
+  border: 1px solid #33333b;
+  color: #eee;
+  font-size: 16px;
+  outline: none;
+}
+
+input:focus {
+  border-color: #777782;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 10px;
+  background: #202027;
+  color: #ccc;
+  border: 1px solid #393941;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #303039;
+}
+
+#result {
+  margin-top: 25px;
+}
+
+.card {
+  background: #111116;
+  border: 1px solid #34343d;
+  padding: 20px;
+  margin-bottom: 15px;
+  animation: fade 0.3s;
+}
+
+.card h2 {
+  color: #e2e2e8;
+  font-size: 18px;
+}
+
+.card p {
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.tag {
+  color: #777783;
+  font-size: 11px;
+  white-space: pre-line;
+  line-height: 1.8;
+}
+
+.error {
+  color: #a66c6c;
+}
+
+footer {
+  text-align: center;
+  color: #44444d;
+  font-size: 11px;
+  padding: 40px 10px;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>NOCTURNE STRINGER</h1>
+  <div class="subtitle">
+    OPEN ARCHIVE // UNINDEXED
+  </div>
+</header>
+
+<main>
+  <input
+    id="search"
+    type="text"
+    placeholder="Search the archive..."
+    autocomplete="off"
+  >
+
+  <button onclick="searchArchive()">SEARCH</button>
+
+  <div id="result"></div>
+</main>
+
+<footer>
+  NOCTURNE STRINGER // CONNECTION ESTABLISHED
+</footer>
+
+<script>
+
+// ========================================
+// DATABASE
+// 검색어를 추가할 때 이 부분만 수정하면 됩니다.
+// ========================================
+
+const DATABASE = [
+
+{
+  keywords: ["ID: H3RØ!/V", "ID:H3RØ!/V", "H3RØ!/V", "헤로인"],
+  title: "[ID: H3RØ!/V]",
+  content: `?`,
+  note: `SOURCE: Admin
+POSTED ON: 2024-12-26`
+},
+
+{
+  keywords: ["ID: re.N/A", "ID:re.N/A", "re.N/A", "레나", "옐레나", "옐레나 파블로브나"],
+  title: "[ID: re.N/A]",
+  content: `?`,
+  note: `SOURCE: Admin
+POSTED ON: 2026-06-08`
+},
+
+{
+  keywords: ["신종 마약", "신종마약", "소울"],
+  title: "[소울]",
+  content: `?`,
+  note: `SOURCE: Admin
+POSTED ON: 2024-12-26`
+},
+
+{
+  keywords: ["신종 마약", "신종마약"],
+  title: "신종마약 팝니다",
+  content: `?`,
+  note: `SOURCE: ID: re.N/A
+POSTED ON: 2024-12-20`
+},
+
+];
+
+// ========================================
+// SEARCH ENGINE
+// 이 아래는 가급적 수정하지 마세요.
+// ========================================
+
+function searchArchive() {
+
+  const input = document
+    .getElementById("search")
+    .value.trim()
+    .toLowerCase();
+
+  const result = document.getElementById("result");
+
+  result.innerHTML = "";
+
+  if (!input) {
+    result.textContent = "검색어를 입력하십시오";
+    return;
+  }
+
+  const matches = DATABASE.filter(entry =>
+    entry.keywords.some(keyword =>
+      keyword.toLowerCase() === input
+    )
+  );
+
+  if (matches.length === 0) {
+
+    const error = document.createElement("div");
+    error.className = "card error";
+    error.textContent =
+      "검색 결과가 없습니다.";
+
+    result.appendChild(error);
+    return;
+  }
+
+  matches.forEach(entry => {
+
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const title = document.createElement("h2");
+    title.textContent = entry.title;
+
+    const content = document.createElement("p");
+    content.textContent = entry.content;
+
+    const note = document.createElement("div");
+    note.className = "tag";
+    note.textContent = entry.note || "";
+
+    card.appendChild(title);
+    card.appendChild(content);
+    card.appendChild(note);
+
+    result.appendChild(card);
+
+  });
+
+}
+
+// Enter 키로 검색
+document.getElementById("search")
+  .addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+      searchArchive();
+    }
+  });
+
+</script>
+
+</body>
+</html>
